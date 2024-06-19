@@ -1,4 +1,4 @@
-/* Copyright (c) 2017-2018, 2020 The Linux Foundation. All rights reserved.
+/* Copyright (c) 2017-2018, 2020-2021 The Linux Foundation. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
@@ -35,11 +35,16 @@
 #include <unistd.h>
 #include <sys/socket.h>
 #include <sys/un.h>
-#include <unordered_set>
 #include <mutex>
 #include <LocThread.h>
 
 using namespace std;
+#ifdef NO_UNORDERED_SET_OR_MAP
+    #include <set>
+    #define unordered_set set
+#else
+    #include <unordered_set>
+#endif
 
 namespace loc_util {
 
@@ -82,7 +87,7 @@ public:
     }
     virtual void onServiceStatusChange(int sericeId, int instanceId, ServiceStatus status,
                                        const LocIpcSender& sender) = 0;
-    inline virtual void onClientGone(int nodeId __unused, int portId __unused) {}
+    inline virtual void onClientGone(int nodeId, int portId) {}
     inline const unordered_set<int>& getServicesToWatch() { return mServicesToWatch; }
 };
 
@@ -149,6 +154,9 @@ public:
                      uint32_t length, int32_t msgId = -1);
 
 private:
+    static std::string generateThreadName(const std::string& recverName);
+
+private:
     LocThread mThread;
 };
 
@@ -166,10 +174,10 @@ public:
     inline bool sendData(const uint8_t data[], uint32_t length, int32_t msgId) const {
         return isSendable() && (send(data, length, msgId) > 0);
     }
-    virtual unique_ptr<LocIpcRecver> getRecver(const shared_ptr<ILocIpcListener>& listener __unused) {
+    virtual unique_ptr<LocIpcRecver> getRecver(const shared_ptr<ILocIpcListener>& listener) {
         return nullptr;
     }
-    inline virtual void copyDestAddrFrom(const LocIpcSender& otherSender __unused) {}
+    inline virtual bool copyDestAddrFrom(const LocIpcSender& otherSender) { return true; }
 };
 
 class LocIpcRecver {

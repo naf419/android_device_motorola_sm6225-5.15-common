@@ -35,6 +35,8 @@
 #ifdef NO_UNORDERED_SET_OR_MAP
     #include <set>
     #include <map>
+    #define unordered_set set
+    #define unordered_map map
 #else
     #include <unordered_set>
     #include <unordered_map>
@@ -141,11 +143,8 @@ public:
                              unordered_set<KEY>* goneKeys, unordered_set<VAL>* goneVals) {
         for (auto key : keys) {
             auto iter = mMap.find(key);
-            if (iter != mMap.end()) {
-                KEY goneKey = iter->first;
-                if (trimOrRemove(iter, rVals, goneVals) && nullptr != goneKeys) {
-                    goneKeys->insert(goneKey);
-                }
+            if (iter != mMap.end() && trimOrRemove(iter, rVals, goneVals) && nullptr != goneKeys) {
+                goneKeys->insert(iter->first);
             }
         }
     }

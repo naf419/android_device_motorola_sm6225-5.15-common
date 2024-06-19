@@ -1,4 +1,4 @@
-/* Copyright (c) 2014, 2020 The Linux Foundation. All rights reserved.
+/* Copyright (c) 2014, 2020-2021 The Linux Foundation. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
@@ -52,7 +52,7 @@ extern "C" {
 
 #define LOC_PATH_GPS_CONF_STR      "/vendor/etc/gps.conf"
 #define LOC_PATH_IZAT_CONF_STR     "/vendor/etc/izat.conf"
-#define LOC_PATH_FLP_CONF_STR      "/vendor/etc/flp.conf"
+#define LOC_PATH_BATCHING_CONF_STR "/vendor/etc/batching.conf"
 #define LOC_PATH_LOWI_CONF_STR     "/vendor/etc/lowi.conf"
 #define LOC_PATH_SAP_CONF_STR      "/vendor/etc/sap.conf"
 #define LOC_PATH_APDR_CONF_STR     "/vendor/etc/apdr.conf"
@@ -61,6 +61,7 @@ extern "C" {
 #define LOC_PATH_ANT_CORR_STR      "/vendor/etc/gnss_antenna_info.conf"
 #define LOC_PATH_SLIM_CONF_STR     "/vendor/etc/slim.conf"
 #define LOC_PATH_VPE_CONF_STR      "/vendor/etc/vpeglue.conf"
+#define LOC_PATH_QPPE_CONF_STR     "/vendor/etc/qppe.conf"
 
 /*!
  * @brief Function for memory block copy
@@ -84,7 +85,7 @@ static inline size_t memscpy (void *p_Dest, size_t q_DestSize, const void *p_Src
 }
 
 /*API for boot kpi marker prints  */
-inline int loc_boot_kpi_marker(const char * pFmt __unused, ...)
+inline int loc_boot_kpi_marker(const char * pFmt, ...)
 {
     return -1;
 }
