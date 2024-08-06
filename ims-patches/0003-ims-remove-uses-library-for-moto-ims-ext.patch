@@ -13,14 +13,14 @@ diff --git a/AndroidManifest.xml b/AndroidManifest.xml
 index 9ea2b38..9d09352 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
-@@ -49,6 +49,5 @@
-         <uses-library android:name="qti-telephony-utils"/>
-         <uses-library android:name="ims-ext-common"/>
+@@ -49,7 +49,6 @@
+         </service>
+         <service android:enabled="true" android:exported="true" android:name=".QtiImsExtService" android:permission="com.qti.permission.BIND_QTI_IMS_SERVICE" android:singleUser="true"/>
          <uses-library android:name="moto-telephony"/>
 -        <uses-library android:name="moto-ims-ext"/>
-     </application>
- </manifest>
-\ No newline at end of file
+         <uses-library android:name="qti-telephony-hidl-wrapper"/>
+         <uses-library android:name="qti-telephony-utils"/>
+         <uses-library android:name="ims-ext-common"/>
 -- 
 2.46.0
 
