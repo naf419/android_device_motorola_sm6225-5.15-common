@@ -194,11 +194,6 @@ PRODUCT_PACKAGES += \
     MotoActions \
     MotoCommonOverlay
 
-# NFC
-PRODUCT_PACKAGES += \
-    com.android.nfc_extras \
-    Tag
-
 # Overlay
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
