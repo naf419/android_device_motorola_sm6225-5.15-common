@@ -4,22 +4,25 @@ import /vendor/etc/init/hw/init.mmi.chipset.rc
 # Target-specific file
 import /vendor/etc/init/hw/init.mmi.overlay.rc
 
-# Dalvik configuration
-import /vendor/etc/init/hw/init.mmi.dalvik.rc
+# Moto USB configuration
+import /vendor/etc/init/hw/init.mmi.usb.rc
 
 on early-boot
     write /sys/module/subsystem_restart/parameters/disable_restart_work 0x0
 
 on init
+    chown system log /sys/fs/pstore/console-ramoops-0
+    chmod 0440 /sys/fs/pstore/console-ramoops-0
+    chown system log /sys/fs/pstore/annotate-ramoops-0
+    chmod 0640 /sys/fs/pstore/annotate-ramoops-0
+    chown system log /sys/fs/pstore/dmesg-ramoops-0
+    chmod 0640 /sys/fs/pstore/dmesg-ramoops-0
     chown system log /proc/driver/mmi_annotate
     chmod 0640 /proc/driver/mmi_annotate
 
 on early-init
     # Need to wait for platform path for UTAGs driver to succeed
     wait /dev/block/platform/soc/${ro.boot.bootdevice}/by-name/hw
-
-    # initialize ro.vendor.mot.factory with default value when it is not set
-    setprop ro.vendor.mot.factory false
 
     # If utags driver is DLKM, script will load it,
     # otherwise it has to be already loaded
@@ -95,6 +98,7 @@ on post-fs
     mkdir /mnt/vendor/persist/public/att_dm 0775 radio vendor_tcmd
     mkdir /mnt/vendor/persist/public/hiddenmenu 0775 radio vendor_tcmd
     mkdir /mnt/vendor/persist/public/hiddenmenu/data 0775 system vendor_tcmd
+    mkdir /mnt/vendor/persist/uwb 0775 vendor_tcmd vendor_tcmd
     mkdir /persist/public/locale 0700 system system
     mkdir /persist/public/omadm 0700 radio radio
     mkdir /persist/public/svcs 0770 system system
@@ -138,6 +142,8 @@ on post-fs
     chmod 0660 /sys/class/capsense/calibrate
 
 on post-fs-data
+    setprop ro.vendor.build.fingerprint ${ro.product.vendor.brand}/${ro.product.vendor.name}/${ro.product.vendor.device}:${ro.vendor.build.version.release}/${ro.vendor.build.id}/${ro.vendor.build.version.incremental}:${ro.vendor.build.type}/${ro.vendor.build.tags}
+
     # Setup folders for security
     mkdir /mnt/vendor/persist/security 02770 drmrpc drmrpc
     mkdir /data/vendor/dbvc 0750 vendor_tcmd shell
@@ -146,6 +152,10 @@ on post-fs-data
     # Setup folder for Pre-Activation Kill Switch app (PAKS)
     mkdir /mnt/vendor/persist/paks 02770 vendor_tcmd vendor_tcmd
 
+    # Create directory used by power_supply_logger
+    mkdir /data/vendor/power_supply_logger 0750 vendor_pwric log
+    # Create directory power_supply_logger used by memtest and batt_health
+    mkdir /data/vendor_de/power_supply_logger 0770 root log
     chown vendor_pwric vendor_pwric /sys/class/power_supply/battery/cycle_count
     chmod 0664 /sys/class/power_supply/battery/cycle_count
     chmod 0664 /sys/class/power_supply/battery/charge_control_limit
@@ -174,6 +184,12 @@ on post-fs-data
     chown vendor_pwric vendor_pwric /sys/class/power_supply/wireless/voltage_now
     chown vendor_pwric vendor_pwric /sys/class/power_supply/wireless/voltage_max
     chmod 0664 /sys/class/power_supply/wireless/voltage_max
+    chown vendor_pwric vendor_pwric /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_val
+    chmod 0664 /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_val
+    chown vendor_pwric vendor_pwric /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_active
+    chmod 0664 /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_active
+    chown vendor_pwric vendor_pwric /sys/kernel/debug/regulator/smb5-vconn/enable
+    chmod 0664 /sys/kernel/debug/regulator/smb5-vconn/enable
 
     chown root vendor_mod /sys/module/qpnp_smbcharger_mmi/parameters/eb_rechrg_start_soc
     chown root vendor_mod /sys/module/qpnp_smbcharger_mmi/parameters/eb_rechrg_stop_soc
@@ -213,6 +229,9 @@ on post-fs-data
     # Setup folder for aplogd
     mkdir /data/vendor/aplogd 0770 log log
 
+    # Create directory used by chargeonlymode
+    mkdir /data/vendor/chargeonly 0750 root log
+
     # Subsystem RAM-dumps
     mkdir /data/vendor/ss-ram-dumps 0750 system log
     mkdir /data/vendor/ss-ram-dumps/bp-dumps 0750 system log
@@ -223,6 +242,9 @@ on post-fs-data
 
     # folder for ssrdumps
     mkdir /data/vendor/ssrdump 0775 root system
+
+    #Folder for hardware properties
+    mkdir /data/vendor/hardware_revisions 0755 system system
 
     # Imager tuning data for camera subsystem
     mkdir /data/vendor/misc/imager 0771 camera camera
@@ -236,6 +258,9 @@ on post-fs-data
     # Required by FingerPrint Cards (FPC) via init so we don't need to give qseecomd or fingerprintd permissions to create them
     mkdir /data/vendor/fpc 0700 system system
     mkdir /data/vendor/.fps 0770 system vendor_fingerp
+
+    # Required by touchRec for write the touch data
+    mkdir /data/vendor/touchrec 0770 input input
 
 on boot
    # restore default console_loglevel to KERN_DEBUG
@@ -279,6 +304,12 @@ on boot
    # Quiet binder logs
    write /sys/module/binder/parameters/debug_mask 0x5
 
+   # Clear cooldown state
+   mkdir /mnt/vendor/persist/chargeonly 0770 system system
+   write /mnt/vendor/persist/chargeonly/cooldown n
+   chown system system /mnt/vendor/persist/chargeonly/cooldown
+   chmod 0660 /mnt/vendor/persist/chargeonly/cooldown
+
    # Change owner ship of l5 laser calibration
    chown camera vendor_tcmd /mnt/vendor/persist/camera/focus/offset_cal
    chmod 0660 /mnt/vendor/persist/camera/focus/offset_cal
@@ -287,8 +318,22 @@ on boot
    chown system system /sys/class/capsense/reset
    chown system system /sys/class/capsense/int_state
 
-on property:sys.boot_completed=1 && property:ro.vendor.zram.swapon=true
-    write /sys/block/zram0/comp_algorithm lz4
+
+on charger
+    trigger early-fs
+    trigger fs
+    trigger post-fs
+    trigger late-fs
+    trigger post-fs-data
+    trigger moto-charger
+    trigger tks-charger
+    class_stop main
+    class_stop late_start
+
+on tks-charger && property:persist.sys.tksautoboot=1
+    setprop sys.powerctl "reboot,tks-charger"
+
+on property:sys.boot_completed=1 && property:ro.vendor.zram.product_swapon=""
     write /proc/sys/vm/page-cluster 0
     swapon_all /vendor/etc/fstab.qcom
     write /proc/sys/vm/swappiness 100
@@ -299,12 +344,29 @@ service vendor.mmi-boot-sh /vendor/bin/init.mmi.boot.sh
     user root
     oneshot
 
+# set rkp csr indicatory property
+on property:ro.vendor.mot.hw.rkp_csr_uploaded=* && property:sys.boot_completed=1
+    setprop ro.rkp.csr_uploaded ${ro.vendor.mot.hw.rkp_csr_uploaded}
+
+# translate to qcom property name in order to keep the consistent with
+# our legacy property
+on property:persist.vendor.qc.sub.rdump.on=*
+    setprop persist.vendor.ssr.enable_ramdumps ${persist.vendor.qc.sub.rdump.on}
+
 # translate MMI property in order to keep the consistent with QCOM
 on property:ro.vendor.hw.dualsim=true
    setprop persist.radio.multisim.config dsds
 
+on property:persist.vendor.qc.sub.rdump.on=*
+   setprop persist.vendor.ssr.enable_ramdumps ${persist.vendor.qc.sub.rdump.on}
+
 on property:ro.vendor.hw.dualsim=false
    setprop persist.radio.multisim.config ""
+
+on property:ro.vendor.hw.felica=true && property:ro.vendor.hw.nfc=ese_st
+   setprop persist.vendor.nfc.st_nfc_felica_ese 1
+   setprop persist.vendor.nfc.config_file_name "libnfc-nci-st-felica.conf"
+   copy /vendor/etc/sttesttool.json /data/nfc/sttesttool.json
 
 on property:sys.sysctl.swappiness=*
     write /proc/sys/vm/swappiness ${sys.sysctl.swappiness}
@@ -319,6 +381,11 @@ service vendor.touchUpg /vendor/bin/touchUpg
     user root
     oneshot
     disabled
+
+service vendor.mmi-display-sh /vendor/bin/init.mmi.display.sh
+    class core
+    user root
+    oneshot
 
 service vendor.oem-hw-sh /vendor/bin/init.oem.hw.sh
     class core
@@ -359,13 +426,6 @@ service egis_ident /vendor/bin/hw/egis_ident
     oneshot
     disabled
 
-service gf_ident /vendor/bin/hw/goodix_ident
-    class late_start
-    user system
-    group system
-    oneshot
-    disabled
-
 service vendor.touch-dead-sh /vendor/bin/init.oem.hw.sh -f
     class main
     user root
@@ -390,18 +450,83 @@ on property:vendor.hw.touch.status="dead"
 on property:vendor.hw.touch.status="ready"
     start vendor.touch-ready-sh
 
+service vendor.charge_only_mode /vendor/bin/charge_only_mode
+    user root
+    group graphics system input
+    disabled
+
+service vendor.thermal-com /vendor/bin/thermal-engine-v2 --minimode
+    class main
+    user root
+    group root system oem_2907
+    socket thermal-send-client stream 0666 system oem_2907
+    socket thermal-recv-client stream 0660 system oem_2907
+    socket thermal-recv-passive-client stream 0666 system oem_2907
+    socket thermal-send-rule stream 0660 system oem_2907
+    disabled
+
+# Override fwpath string when wifi tethering state is changed
+# The fwpath changes on different products, remember to overlay it in product overlay file
 on property:vendor.wifi.tethering=false
     write /sys/module/wlan/parameters/sar_mhs disabled
 
 on property:vendor.wifi.tethering=true
     write /sys/module/wlan/parameters/sar_mhs enabled
 
-#Override fwpath string when wpa_supplicant server was killed
+# Override the AOSP sensor HAL service definition
+# from hardware/interfaces/sensors/2.0/multihal
+# to add input and uhid group access
+service vendor.sensors-hal-2-0-multihal /vendor/bin/hw/android.hardware.sensors@2.0-service.multihal
+    class hal
+    user system
+    group system wakelock context_hub input uhid
+    writepid /dev/cpuset/system-background/tasks
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
+
+# from hardware/interfaces/sensors/2.1/multihal
+# to add input and uhid group access
+service vendor.sensors-hal-2-1-multihal /vendor/bin/hw/android.hardware.sensors@2.1-service.multihal
+    class hal
+    user system
+    group system wakelock context_hub input uhid
+    writepid /dev/cpuset/system-background/tasks
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
+
+# from hardware/interfaces/sensors/aidl/multihal
+# to add input and uhid group access
+service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.multihal
+    class hal
+    user system
+    group system wakelock context_hub input uhid
+    task_profiles ServiceCapacityLow
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
+
+# Override fwpath string when wpa_supplicant server state is changed
+# The fwpath changes on different products, remember to overlay it in product overlay file
 on property:vendor.wifi.station=true
     write /sys/module/wlan/parameters/sar_sta enabled
 
 on property:vendor.wifi.station=false
     write /sys/module/wlan/parameters/sar_sta disabled
 
+on property:persist.sys.locale=*
+    mkdir /mnt/vendor/persist/chargeonly 0770 system system
+    write /mnt/vendor/persist/chargeonly/locale ${persist.sys.locale}
+    chown system system /mnt/vendor/persist/chargeonly/locale
+    chmod 0660 /mnt/vendor/persist/chargeonly/locale
+
+on property:ro.sys.force_max_chrg_temp=*
+    write /sys/class/power_supply/battery/device/force_max_chrg_temp ${ro.sys.force_max_chrg_temp}
+
+on property:ro.sys.force_demo_mode=*
+    write /sys/class/power_supply/battery/device/force_demo_mode ${ro.sys.force_demo_mode}
+
 on property:ro.vendor.hw.pvtui=*
     setprop ro.hardware.device.pvtui ${ro.vendor.hw.pvtui}
+
+# restart cameraprovider service to take effect for 3A debugdata
+on property:persist.vendor.camera.enable3AInfo=*
+    restart vendor.camera-provider
