@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-COMMON_PATH := device/motorola/sm6225-common
+COMMON_PATH := device/motorola/sm6225-5.15-common
 
 # Architecture
 TARGET_ARCH := arm64
@@ -191,4 +191,4 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
-include vendor/motorola/sm6225-common/BoardConfigVendor.mk
+include vendor/motorola/sm6225-5.15-common/BoardConfigVendor.mk

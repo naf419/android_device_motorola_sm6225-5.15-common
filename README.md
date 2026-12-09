@@ -1,4 +1,4 @@
-# Common device tree for Motorola SM6225 devices
+# Common device tree for Motorola SM6225 devices that shipped on kernel 5.15
 
 
 ```
