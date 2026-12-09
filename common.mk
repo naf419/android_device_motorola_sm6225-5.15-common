@@ -12,11 +12,15 @@ AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += \
     boot \
     dtbo \
+    init_boot \
     product \
     system \
+    system_dlkm \
     system_ext \
     vbmeta \
-    vendor
+    vendor \
+    vendor_boot \
+    vendor_dlkm
 
 PRODUCT_PACKAGES += \
     update_engine \
