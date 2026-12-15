@@ -63,7 +63,6 @@ socinfo
 stub-regulator
 ufs_qcom
 arm_smmu
-mem-offline
 sdhci-msm
 sdhci-msm-scaling
 rproc_qcom_common
