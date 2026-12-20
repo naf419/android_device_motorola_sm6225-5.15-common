@@ -547,7 +547,6 @@ vendor/etc/xtwifi.conf
 # Init
 vendor/etc/init/hw/init.mmi.charge_only.rc
 vendor/etc/init/hw/init.mmi.chipset.rc
-vendor/etc/init/hw/init.mmi.usb.rc
 vendor/etc/init/hw/init.qcom.rc
 vendor/etc/init/hw/init.qti.kernel.rc
 vendor/etc/init/hw/init.target.rc
@@ -562,7 +561,6 @@ vendor/bin/init.mmi.display.sh
 vendor/bin/init.mmi.laser.sh
 vendor/bin/init.mmi.modules.sh
 vendor/bin/init.mmi.touch.sh
-vendor/bin/init.mmi.usb.sh
 vendor/bin/init.oem.fingerprint2.sh
 vendor/bin/init.oem.hw.sh
 vendor/bin/init.qcom.class_core.sh
