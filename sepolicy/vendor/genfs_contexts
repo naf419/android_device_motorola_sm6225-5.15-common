@@ -1,0 +1,2 @@
+genfscon sysfs /module/qpnp_adaptive_charge/parameters/lower_limit u:object_r:sysfs_battery_supply:s0
+genfscon sysfs /module/qpnp_adaptive_charge/parameters/upper_limit u:object_r:sysfs_battery_supply:s0
