@@ -166,6 +166,7 @@ PRODUCT_PACKAGES += \
     init.class_main.sh \
     init.mmi.boot.sh \
     init.mmi.laser.sh \
+    init.mmi.modules.sh \
     init.mmi.touch.sh \
     init.oem.hw.sh \
     init.qcom.early_boot.sh \
