@@ -78,6 +78,12 @@ sh_binary {
 }
 
 sh_binary {
+    name: "init.mmi.modules.sh",
+    src: "init.mmi.modules.sh",
+    vendor: true,
+}
+
+sh_binary {
     name: "init.mmi.touch.sh",
     src: "init.mmi.touch.sh",
     vendor: true,
