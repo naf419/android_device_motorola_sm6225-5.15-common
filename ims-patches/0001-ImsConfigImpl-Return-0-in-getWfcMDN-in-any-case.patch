@@ -11,29 +11,29 @@ diff --git a/smali/org/codeaurora/ims/ImsConfigImpl.smali b/smali/org/codeaurora
 index 8daf334..b2ab653 100644
 --- a/smali/org/codeaurora/ims/ImsConfigImpl.smali
 +++ b/smali/org/codeaurora/ims/ImsConfigImpl.smali
-@@ -1385,22 +1385,8 @@
+@@ -1471,22 +1471,8 @@
      .param p1, "subid"    # I
- 
-     .line 814
--    iget-object v0, p0, Lorg/codeaurora/ims/ImsConfigImpl;->mContext:Landroid/content/Context;
+
+     .line 849
+-    const-string v0, "wfc_ims_mdn"
 -
--    const-string v1, "wfc_ims_mdn"
+-    iget-object v1, p0, Lorg/codeaurora/ims/ImsConfigImpl;->mContext:Landroid/content/Context;
 -
--    invoke-static {p1, v1, v0}, Landroid/telephony/SubscriptionManager;->getSubscriptionProperty(ILjava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-    invoke-virtual {p0, p1, v0, v1}, Lorg/codeaurora/ims/ImsConfigImpl;->getSubscriptionProperty(ILjava/lang/String;Landroid/content/Context;)Ljava/lang/String;
 -
 -    move-result-object v0
 -
--    .line 816
+-    .line 851
 -    .local v0, "mdn":Ljava/lang/String;
 -    if-nez v0, :cond_0
 -
      const-string v0, "0"
- 
--    .line 817
+
+-    .line 852
 -    :cond_0
      return-object v0
  .end method
- 
+
 -- 
 2.46.0
 
