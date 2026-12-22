@@ -673,6 +673,36 @@ class NlpSessionStartedDataItem: public IDataItemCore {
         bool mNlpStarted;
 };
 
+class NtripStartedDataItem: public IDataItemCore {
+public:
+    NtripStartedDataItem(bool started = false) :
+        mStarted(started) { mId = NTRIP_STARTED_DATA_ITEM_ID; }
+    virtual ~NtripStartedDataItem() {}
+    virtual void stringify(string& valueStr) override;
+    virtual int32_t copyFrom(IDataItemCore* src) override;
+    bool mStarted;
+};
+
+class TrackingStartedDataItem: public IDataItemCore {
+public:
+    TrackingStartedDataItem(bool started = false) :
+        mStarted(started) { mId = TRACKING_STARTED_DATA_ITEM_ID; }
+    virtual ~TrackingStartedDataItem() {}
+    virtual void stringify(string& valueStr) override;
+    virtual int32_t copyFrom(IDataItemCore* src) override;
+    bool mStarted;
+};
+
+class PreciseLocationEnabledDataItem: public IDataItemCore {
+public:
+    PreciseLocationEnabledDataItem(bool enabled = false) :
+        mEnabled(enabled) { mId = PRECISE_LOCATION_ENABLED_DATA_ITEM_ID; }
+    virtual ~PreciseLocationEnabledDataItem() {}
+    virtual void stringify(string& valueStr) override;
+    virtual int32_t copyFrom(IDataItemCore* src) override;
+    bool mEnabled;
+};
+
 } // namespace loc_core
 
 #endif //DATAITEM_CONCRETETYPES_H

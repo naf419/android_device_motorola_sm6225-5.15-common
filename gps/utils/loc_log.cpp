@@ -279,3 +279,13 @@ int get_tag_log_level(const char* tag)
     }
     return log_level;
 }
+
+const string& loc_get_name_from_tbl(const NameValTbl& tbl, int64_t key,
+                                    const string& defalt) {
+    auto item = tbl.find(key);
+    if (item != tbl.end()) {
+        return item->second;
+    } else {
+        return defalt;
+    }
+}

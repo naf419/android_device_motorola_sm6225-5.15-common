@@ -492,4 +492,21 @@ DEFAULT_IMPL(false)
 void LocAdapterBase::reportEngDebugDataInfoEvent(GnssEngineDebugDataInfo& /*gnssEngineDebugDataInfo*/)
 DEFAULT_IMPL()
 
+bool LocAdapterBase::requestATL(int /*connHandle*/, LocAGpsType /*agps_type*/,
+                                LocApnTypeMask /*apn_type_mask*/, SubId /*sub_id*/)
+DEFAULT_IMPL(false)
+
+void LocAdapterBase::reportDcMessage(const GnssDcReportInfo& /*dcReportInfo*/)
+DEFAULT_IMPL()
+
+void LocAdapterBase::handleEngineLockStatusEvent(EngineLockState /*lockState*/)
+DEFAULT_IMPL()
+
+void LocAdapterBase::reportSignalTypeCapabilities(
+        const GnssCapabNotification& /*capabNotification*/)
+DEFAULT_IMPL()
+
+void LocAdapterBase::reportModemGnssQesdkFeatureStatus(const uint64_t& /*status*/)
+DEFAULT_IMPL()
+
 } // namespace loc_core

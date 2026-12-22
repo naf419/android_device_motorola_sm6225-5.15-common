@@ -1206,4 +1206,26 @@ bool ElapsedRealtimeEstimator::getCurrentTime(
     }
     return clockGetTimeSuccess;
 }
+void LocApiBase::requestATL(int connHandle, LocAGpsType agps_type,
+                            LocApnTypeMask apn_type_mask, SubId sub_id) {
+    TO_1ST_HANDLING_LOCADAPTERS(
+            mLocAdapters[i]->requestATL(connHandle, agps_type, apn_type_mask, sub_id));
+}
+
+void LocApiBase::reportDcMessage(const GnssDcReportInfo& dcReportInfo) {
+    TO_ALL_LOCADAPTERS(mLocAdapters[i]->reportDcMessage(dcReportInfo));
+}
+
+void LocApiBase::reportEngineLockStatus(EngineLockState lockState) {
+    TO_ALL_LOCADAPTERS(mLocAdapters[i]->handleEngineLockStatusEvent(lockState));
+}
+
+void LocApiBase::reportSignalTypeCapabilities(const GnssCapabNotification& capabNotification) {
+    TO_ALL_LOCADAPTERS(mLocAdapters[i]->reportSignalTypeCapabilities(capabNotification));
+}
+
+void LocApiBase::reportModemGnssQesdkFeatureStatus(const uint64_t& status) {
+    TO_ALL_LOCADAPTERS(mLocAdapters[i]->reportModemGnssQesdkFeatureStatus(status));
+}
+
 } // namespace loc_core

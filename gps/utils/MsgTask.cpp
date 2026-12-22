@@ -60,6 +60,8 @@ static void LocMsgDestroy(void* msg) {
     delete (LocMsg*)msg;
 }
 
+MsgTask::~MsgTask() = default;
+
 MsgTask::MsgTask(const char* threadName) :
     mQ(msg_q_init2()), mThread() {
     mThread.start(threadName, std::make_shared<MTRunnable>(mQ));
@@ -72,6 +74,10 @@ void MsgTask::sendMsg(const LocMsg* msg) const {
         LOC_LOGE("%s: msg is %p and this is %p",
                  __func__, msg, this);
     }
+}
+
+void MsgTask::sendMsg(const LocMsg* msg, uint32_t /*delay*/) const {
+    sendMsg(msg);
 }
 
 void MsgTask::sendMsg(const std::function<void()> runnable) const {

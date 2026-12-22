@@ -1019,4 +1019,34 @@ int32_t NlpSessionStartedDataItem::copyFrom(IDataItemCore* src) {
     return result;
 }
 
+void NtripStartedDataItem::stringify(string& valueStr) {
+    valueStr = mStarted ? "true" : "false";
+}
+
+int32_t NtripStartedDataItem::copyFrom(IDataItemCore* src) {
+    if (src == nullptr || src->getId() != mId) return -1;
+    mStarted = static_cast<NtripStartedDataItem*>(src)->mStarted;
+    return 0;
+}
+
+void TrackingStartedDataItem::stringify(string& valueStr) {
+    valueStr = mStarted ? "true" : "false";
+}
+
+int32_t TrackingStartedDataItem::copyFrom(IDataItemCore* src) {
+    if (src == nullptr || src->getId() != mId) return -1;
+    mStarted = static_cast<TrackingStartedDataItem*>(src)->mStarted;
+    return 0;
+}
+
+void PreciseLocationEnabledDataItem::stringify(string& valueStr) {
+    valueStr = mEnabled ? "true" : "false";
+}
+
+int32_t PreciseLocationEnabledDataItem::copyFrom(IDataItemCore* src) {
+    if (src == nullptr || src->getId() != mId) return -1;
+    mEnabled = static_cast<PreciseLocationEnabledDataItem*>(src)->mEnabled;
+    return 0;
+}
+
 } //namespace loc_core

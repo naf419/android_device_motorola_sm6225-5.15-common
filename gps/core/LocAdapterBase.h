@@ -89,6 +89,11 @@ inline bool operator !=(LocationSessionKey const& left, LocationSessionKey const
 
 typedef void (*removeClientCompleteCallback)(LocationAPI* client);
 
+enum SubId : uint32_t;
+struct GnssDcReportInfo;
+enum EngineLockState : uint32_t;
+struct GnssCapabNotification;
+
 namespace loc_core {
 
 class LocAdapterProxyBase;
@@ -275,6 +280,12 @@ public:
     virtual void reportEngDebugDataInfoEvent(GnssEngineDebugDataInfo& gnssEngineDebugDataInfo);
     virtual bool reportQwesCapabilities(
             const std::unordered_map<LocationQwesFeatureType, bool> &featureMap);
+    virtual bool requestATL(int connHandle, LocAGpsType agps_type,
+                            LocApnTypeMask apn_type_mask, SubId sub_id);
+    virtual void reportDcMessage(const GnssDcReportInfo& dcReportInfo);
+    virtual void handleEngineLockStatusEvent(EngineLockState lockState);
+    virtual void reportSignalTypeCapabilities(const GnssCapabNotification& capabNotification);
+    virtual void reportModemGnssQesdkFeatureStatus(const uint64_t& status);
 };
 
 } // namespace loc_core

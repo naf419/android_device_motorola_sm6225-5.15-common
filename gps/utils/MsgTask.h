@@ -45,9 +45,10 @@ class MsgTask {
     const void* mQ;
     LocThread mThread;
 public:
-    ~MsgTask() = default;
+    ~MsgTask();
     MsgTask(const char* threadName = NULL);
     void sendMsg(const LocMsg* msg) const;
+    void sendMsg(const LocMsg* msg, uint32_t delay) const;
     void sendMsg(const std::function<void()> runnable) const;
 };
 

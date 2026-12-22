@@ -86,6 +86,11 @@
 
 using namespace loc_util;
 
+enum SubId : uint32_t;
+struct GnssDcReportInfo;
+enum EngineLockState : uint32_t;
+struct GnssCapabNotification;
+
 namespace loc_core {
 
 class ContextBase;
@@ -236,6 +241,12 @@ public:
     void requestATL(int connHandle, LocAGpsType agps_type,
                     LocApnTypeMask apn_type_mask, LocSubId sub_id=LOC_DEFAULT_SUB);
     void releaseATL(int connHandle);
+    void requestATL(int connHandle, LocAGpsType agps_type, LocApnTypeMask apn_type_mask,
+                    SubId sub_id);
+    void reportDcMessage(const GnssDcReportInfo& dcReportInfo);
+    void reportEngineLockStatus(EngineLockState lockState);
+    void reportSignalTypeCapabilities(const GnssCapabNotification& capabNotification);
+    void reportModemGnssQesdkFeatureStatus(const uint64_t& status);
     void requestNiNotify(GnssNiNotification &notify, const void* data,
                          const LocInEmergency emergencyState);
     void reportGnssMeasurements(GnssMeasurements& gnssMeasurements, int msInWeek);
