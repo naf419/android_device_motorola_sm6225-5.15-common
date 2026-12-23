@@ -80,8 +80,6 @@ vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so
 
 # Camera
-vendor/bin/hw/motorola.hardware.camera.imgtuner@2.0-service
-vendor/etc/init/motorola.hardware.camera.imgtuner@2.0-service.rc
 vendor/etc/init/android.hardware.camera.provider@2.4-service_64.rc:vendor/etc/init/android.hardware.camera.provider@2.4-service_64-qti.rc
 vendor/etc/bstconfig/bstai_hdr
 vendor/etc/bstconfig/hdrcfg.cfg
@@ -193,9 +191,6 @@ vendor/lib64/libsdsprpc.so
 vendor/lib64/libsensorslog.so
 vendor/lib64/libsnsapi.so
 vendor/lib64/libtfestriping.so
-vendor/lib64/hw/motorola.hardware.camera.imgtuner@2.0-impl.so
-vendor/lib64/motorola.hardware.camera.imgtuner@1.0.so
-vendor/lib64/motorola.hardware.camera.imgtuner@2.0.so
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so
 
 # Camera configs
