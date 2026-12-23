@@ -53,7 +53,6 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libmotext_inf.so': blob_fixup()
         .remove_needed('libril.so'),
     (
-        'vendor/lib64/libcodec2_soft_ac4dec.so',
         'vendor/lib64/libcodec2_soft_ddpdec.so',
     ): blob_fixup()
         .replace_needed('libcodec2_soft_common.so', 'libcodec2_soft_common-v31.so')
