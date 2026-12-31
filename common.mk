@@ -164,7 +164,6 @@ PRODUCT_PACKAGES += \
     init.mmi.touch.sh \
     init.oem.hw.sh \
     init.qcom.early_boot.sh \
-    init.qcom.post_boot.sh \
     init.qcom.sh \
     init.qti.dcvs.sh \
     init.qti.early_init.sh \
